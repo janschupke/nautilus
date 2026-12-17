@@ -176,6 +176,22 @@ export function findModule(moduleId: string): ModuleDef | null {
   return MANIFEST.modules.find((m) => m.id === moduleId) ?? null;
 }
 
+/** One `[moduleId]` param per module, for the module pages' static generation. */
+export function moduleParams(): { moduleId: string }[] {
+  return MANIFEST.modules.map((m) => ({ moduleId: m.id }));
+}
+
+/**
+ * One `[moduleId]/[topicId]` pair per topic, under its own module: the topic
+ * pages built at build time. Any other pair is a 404 (`dynamicParams = false`),
+ * never a server render.
+ */
+export function moduleTopicParams(): { moduleId: string; topicId: string }[] {
+  return MANIFEST.modules.flatMap((m) =>
+    m.topics.map((t) => ({ moduleId: m.id, topicId: t.id })),
+  );
+}
+
 /** Module id containing `topicId`, or `null` if not listed. */
 export function findModuleIdForTopic(topicId: string): string | null {
   for (const mod of MANIFEST.modules) {

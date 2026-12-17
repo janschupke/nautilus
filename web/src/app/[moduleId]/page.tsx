@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { findModule } from "@/content/manifest";
+import { findModule, moduleParams } from "@/content/manifest";
 import { getModuleContent } from "@/content/module-content";
 import { PageHeader } from "@/components/PageHeader";
 import { ModuleTopicList } from "./ModuleTopicList";
 import { lab } from "@/ui/lab";
+
+// Every module page is built at build time and served from the CDN. Any other
+// first segment is the static 404: no server render per request.
+export const generateStaticParams = moduleParams;
+export const dynamicParams = false;
 
 type ModulePageProps = {
   params: Promise<{ moduleId: string }>;

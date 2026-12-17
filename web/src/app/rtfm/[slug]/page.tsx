@@ -10,6 +10,9 @@ export async function generateStaticParams() {
   return RTFM_MANIFEST.map((c) => ({ slug: c.slug }));
 }
 
+// An unknown slug is the static 404, not a server render.
+export const dynamicParams = false;
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

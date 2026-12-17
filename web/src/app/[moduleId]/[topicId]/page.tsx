@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { getLabTopic } from "@/content/lab-modules";
-import { labelFromTopicId } from "@/content/manifest";
+import { labelFromTopicId, moduleTopicParams } from "@/content/manifest";
 import { TopicLabGate } from "./TopicLabGate";
 import { TopicPlaceholder } from "./TopicPlaceholder";
+
+// Every topic page is built at build time under its own module and served from
+// the CDN. Any other pair (an unknown topic, or a topic under another module)
+// is the static 404.
+export const generateStaticParams = moduleTopicParams;
+export const dynamicParams = false;
 
 type TopicPageProps = {
   params: Promise<{ moduleId: string; topicId: string }>;
